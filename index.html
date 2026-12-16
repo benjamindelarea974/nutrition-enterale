@@ -68,18 +68,28 @@ footer{margin:1rem 0;color:var(--muted);font-size:.86rem}
 [hidden]{display:none!important}
 @media(max-width:740px){.grid{grid-template-columns:1fr}main{padding:.8rem}.panel{padding:1rem}header{padding:1.4rem 1rem}}
 @media print{body,header,.panel,details{background:white;color:#111;box-shadow:none}header{padding:0 0 .5rem}header p,.eyebrow{color:#333!important}main{padding:0}.grid{display:block}#input-panel,.actions,details,.no-print{display:none!important}.panel{border:0;padding:0}.product{break-inside:avoid}.notice{color:#111;background:white;border-color:#777}.status{background:white;color:#111}footer{font-size:9pt}}
+ .module{margin:1rem auto 0;max-width:760px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.module h2{margin-bottom:.35rem}.module .help{margin-bottom:.55rem}
+.module output{display:block}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.75rem 0}
+.metric{padding:.7rem;background:#eaf4fa;border-radius:9px}.metric strong{display:block;font-size:1.22rem}
+.module .status{margin-top:.8rem;margin-bottom:.2rem}.module .status p{margin:0}
+@media(max-width:480px){.module-grid{grid-template-columns:1fr}}
+@media print{.module{max-width:none}.module .no-print,.module:not(.print-ready),.module-nav{display:none!important}}
+.module-nav{max-width:760px;margin:0 auto 1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.92rem}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <p class="service-name">Réanimation et Soins Intensifs Polyvalents Pédiatriques</p>
 <p class="eyebrow">CHU Réunion Sud</p>
-<h1>Aide au choix du soluté</h1>
+<h1>Aide au choix du soluté de nutrition entérale</h1>
 <p>D’après les recommandations de l’équipe UTNC du CHU de La Réunion – site Sud.</p>
-<p class="help" style="color:#e1edf3;margin:.5rem 0 0">Mise à jour de l’outil le <time datetime="2026-12-16">16 décembre 2026</time> · Version 1.2</p>
+<p class="help" style="color:#e1edf3;margin:.5rem 0 0">Mise à jour de l’outil le <time datetime="2026-12-16">16 décembre 2026</time> · Version 2.0</p>
 </div></header>
 <main class="wrap">
 <div class="notice"><strong>Support de décision clinique.</strong> Vérifier l’indication de nutrition entérale, les contre-indications, les allergies, la composition et l’âge autorisé sur la fiche produit actuelle. En cas de doute, solliciter l’équipe de nutrition. Une suspicion d’occlusion ou d’ischémie digestive nécessite une évaluation médicale avant toute alimentation.</div>
+<nav class="module-nav" aria-label="Accès aux calculateurs"><a href="#schofield-panel">Calcul de Schofield</a><a href="#intake-panel">Calcul des apports</a></nav>
 <div class="grid">
 <section class="panel" id="input-panel" aria-labelledby="input-title">
 <p class="eyebrow" id="step-indicator" style="color:var(--blue)">Question 1</p>
@@ -96,22 +106,22 @@ footer{margin:1rem 0;color:var(--muted);font-size:.86rem}
 </fieldset>
 <fieldset class="step" id="gut-step" hidden><legend class="sr-only">Fonction digestive</legend>
 <label for="gut">État du tube digestif</label>
-<select id="gut"><option value="">Choisir…</option><option value="healthy">Sain</option><option value="altered">Altéré</option><option value="unknown">Incertain / autre situation</option></select>
+<select id="gut"><option value="">Choisir…</option><option value="healthy">Sain</option><option value="altered">Altéré</option></select>
 <p class="help">En présence de troubles glycémiques ou de diarrhée associés à une altération digestive, demander un avis UTNC pour préciser l’orientation.</p>
 </fieldset>
 <fieldset class="step" id="context-step" hidden><legend class="sr-only">Situation particulière</legend>
 <label for="context">Situation indiquée sur la fiche</label>
-<select id="context"><option value="">Choisir…</option><option value="usual">Aucune situation particulière</option><option value="glycemia">Troubles glycémiques</option><option value="diarrhea">Diarrhée</option><option value="other">Plusieurs / autre / incertain</option></select>
+<select id="context"><option value="">Choisir…</option><option value="usual">Aucune situation particulière</option><option value="glycemia">Troubles glycémiques</option><option value="diarrhea">Diarrhée</option></select>
 <p class="help">La fiche ne précise pas de priorité entre ces situations.</p>
 </fieldset>
 <fieldset class="step" id="density-step" hidden><legend class="sr-only">Densité énergétique</legend>
 <label for="density">Catégorie recherchée</label>
-<select id="density"><option value="">Choisir…</option><option value="iso">Isocalorique (≈ 1 kcal/mL)</option><option value="hyper">Hypercalorique (colonne ≈ 1,5 kcal/mL)</option><option value="unknown">À déterminer</option></select>
+<select id="density"><option value="">Choisir…</option><option value="iso">Isocalorique (≈ 1 kcal/mL)</option><option value="hyper">Hypercalorique (colonne ≈ 1,5 kcal/mL)</option></select>
 <p class="help">Les catégories reprennent la fiche. La densité réelle peut varier selon le produit.</p>
 </fieldset>
 <fieldset class="step" id="fiber-step" hidden><legend class="sr-only">Fibres</legend>
 <label for="fiber">Catégorie de la fiche</label>
-<select id="fiber"><option value="">Choisir…</option><option value="no">Sans mention « fibres »</option><option value="yes">Avec mention « fibres »</option><option value="unknown">À déterminer</option></select>
+<select id="fiber"><option value="">Choisir…</option><option value="no">Sans mention « fibres »</option><option value="yes">Avec mention « fibres »</option></select>
 <p class="help">Vérifier la composition réelle du produit.</p>
 </fieldset>
 <fieldset class="step" id="family-step" hidden><legend class="sr-only">Gamme</legend>
@@ -129,29 +139,70 @@ footer{margin:1rem 0;color:var(--muted);font-size:.86rem}
 <div class="actions"><button id="back-result" type="button">Précédent</button><button id="print" class="primary" type="button" disabled>Imprimer le résultat</button><button id="restart" type="button">Recommencer</button></div>
 </section>
 </div>
+<section class="panel module" id="schofield-panel" aria-labelledby="schofield-title">
+<p class="eyebrow" style="color:var(--blue)">Métabolisme</p>
+<h2 id="schofield-title">Calcul de Schofield</h2>
+<p class="help">Estimation du métabolisme basal en kcal/j. Une taille mesurée est préférable lorsque cela est possible.</p>
+<div class="no-print">
+<button type="button" id="copy-anthro">Reprendre l’âge et le poids du parcours</button>
+<div class="module-grid">
+<div><label for="calc-sex">Sexe utilisé par l’équation</label><select id="calc-sex"><option value="">Choisir…</option><option value="male">Masculin</option><option value="female">Féminin</option></select></div>
+<div><label for="calc-weight">Poids (kg)</label><input id="calc-weight" type="number" min="0.1" step="any" inputmode="decimal"></div>
+<div><label for="calc-years">Âge, années révolues</label><input id="calc-years" type="number" min="0" max="17" step="1" inputmode="numeric"></div>
+<div><label for="calc-months">Mois en plus</label><input id="calc-months" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"></div>
+</div>
+<label for="height-mode">Données de taille</label>
+<select id="height-mode"><option value="weight">Poids seul</option><option value="height">Taille ou longueur mesurée</option><option value="ulna">Estimer la taille par la longueur ulnaire</option></select>
+<div id="height-entry" hidden><label for="calc-height">Taille ou longueur mesurée (cm)</label><input id="calc-height" type="number" min="1" step="any" inputmode="decimal"></div>
+<div id="ulna-entry" hidden><label for="calc-ulna">Longueur ulnaire (cm)</label><input id="calc-ulna" type="number" min="1" step="any" inputmode="decimal">
+<p class="help">Mesurer du sommet de l’olécrâne à la pointe de la styloïde ulnaire, coude fléchi à 90–110°, avant-bras en pronation. L’équation de Gauld est utilisée à partir de 5 ans et 4 mois.</p></div>
+</div>
+<div id="schofield-output" role="status" aria-live="polite"></div>
+<p class="help">Le métabolisme basal estimé ne représente pas à lui seul les besoins énergétiques du patient. En réanimation, privilégier la calorimétrie indirecte lorsqu’elle est disponible et adaptée. Prudence chez le nouveau-né, notamment prématuré.</p>
+</section>
+<section class="panel module" id="intake-panel" aria-labelledby="intake-title">
+<p class="eyebrow" style="color:var(--blue)">Prescription</p>
+<h2 id="intake-title">Calcul des apports nutritionnels</h2>
+<p class="help">Renseigner le volume total prescrit sur 24 heures. Les résultats correspondent à ce volume de soluté.</p>
+<div class="no-print">
+<label for="intake-product">Soluté</label><select id="intake-product"><option value="">Choisir un soluté…</option></select>
+<p class="help" id="composition-source"></p>
+<div class="module-grid">
+<div><label for="intake-volume">Volume quotidien total (mL/24 h)</label><input id="intake-volume" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+<details id="composition-details"><summary>Composition pour 100 mL</summary>
+<p class="help">Vérifier la fiche du produit utilisé. Modifier les valeurs si la formulation diffère, ou les saisir si elles ne sont pas préremplies.</p>
+<div class="module-grid">
+<div><label for="intake-kcal">Énergie (kcal)</label><input id="intake-kcal" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="intake-carb">Glucides (g)</label><input id="intake-carb" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="intake-protein">Protides / protéines (g)</label><input id="intake-protein" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="intake-fat">Lipides (g)</label><input id="intake-fat" type="number" min="0" step="any" inputmode="decimal"></div>
+</div>
+</details>
+</div>
+<div id="intake-output" role="status" aria-live="polite"></div>
+<p class="help">Les valeurs fabricant sont des moyennes. Vérifier le conditionnement et la formulation. L’eau de rinçage et les autres apports ne sont pas inclus.</p>
+</section>
+
 <details id="catalog"><summary>Consulter les références de la fiche</summary>
-<p class="help">Transcription des catégories de la photo fournie. Les mentions d’indisponibilité reflètent cette fiche et peuvent avoir changé.</p>
+<p class="help">Transcription des catégories de la fiche UTNC fournie.</p>
 <div class="table-wrap"><table><thead><tr><th>Branche</th><th>Gamme</th><th>Produit</th><th>Âge indiqué</th><th>Note</th></tr></thead><tbody id="catalog-body"></tbody></table></div>
 </details>
-<details><summary>Sources et points à valider</summary>
+<details><summary>Sources</summary>
 <p>Source de l’arbre <strong>« Équivalences des produits de nutrition entérale CHU Sud »</strong>, fiche de l’équipe UTNC du CHU de La Réunion – site Sud, fournie en photographie. Les flèches de la fiche indiquent des alternatives de catégorie, dont la composition peut différer.</p>
-<ul>
-<li>Les seuils sont appliqués ici aux années révolues. Le traitement des bornes et des poids discordants doit être validé par l’UTNC.</li>
-<li>La fiche ne précise pas les critères pour choisir la densité ou les fibres, ni les situations nécessitant une formule particulière chez le nourrisson.</li>
-<li>Les deux références Peptamen adultes comportent un « ? » sur l’âge dans la fiche. Elles restent affichées avec réserve.</li>
-<li>La fiche classe Peptamen HN dans la colonne hypercalorique à 1,5 kcal/mL. La fiche fabricant indique 1,33 kcal/mL. Vérifier la référence disponible avant prescription.</li>
-</ul>
+
 <p><a href="https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen</a> · <a href="https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen HN</a> · <a href="https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen Junior</a></p>
-<p class="help">Cette page fonctionne localement, sans compte ni envoi de données. Aucun nom de patient n’est demandé. Version 1.2 · Validation institutionnelle à organiser.</p>
+<p>Calculs pédiatriques · <a href="https://doi.org/10.1017/S0012162204000787" target="_blank" rel="noopener noreferrer">Gauld et coll., taille et longueur ulnaire</a> · <a href="https://members.naspghan.org/App_Themes/Members/docs/Section8_Nutrition.pdf" target="_blank" rel="noopener noreferrer">NASPGHAN, équations de Schofield, tableau 2</a> · <a href="https://www.clinicalnutritionjournal.com/article/S0261-5614%2818%2931163-4/fulltext" target="_blank" rel="noopener noreferrer">ESPGHAN et coll., énergie pédiatrique</a>. Les fiches fabricant des compositions sont accessibles dans le calculateur d’apports.</p>
+<p class="help">Cette page fonctionne localement, sans compte ni envoi de données. Aucun nom de patient n’est demandé. Version 2.0.</p>
 </details>
 <noscript><div class="notice">Activer JavaScript dans le navigateur pour utiliser le parcours guidé.</div></noscript>
-<footer>Aide au choix du produit uniquement. Les besoins, volumes, débits, apports hydriques et la surveillance sont à déterminer séparément.</footer>
+<footer>Les besoins, le volume prescrit, le débit, les apports hydriques et la surveillance restent à déterminer par le prescripteur.</footer>
 </main>
 <script id="nutrition-core">
 (function(global){
 "use strict";
 // Les bornes concernent les années révolues. Une borne max est inclusive.
-const P=(name,min,max,age,unavailable=false,review=false,note="")=>({name,min,max,age,unavailable,review,note});
+const P=(name,min,max,age,review=false,note="")=>({name,min,max,age,review,note});
 const catalog=[
  {key:"healthy-iso",family:"infant",label:"Tube sain · isocalorique",items:[
   P("Infatrini",0,0,"0–1 an"),P("Infasource",0,0,"0–1 an")]},
@@ -162,29 +213,29 @@ const catalog=[
   P("Nutrini Multifibres",1,16,"À partir de 1 an (gamme pédiatrique jusqu’à 16 ans selon les équivalences)"),
   P("Sondalis Junior Standard Fibres",1,16,"1–16 ans")]},
  {key:"healthy-hyper",family:"pediatric",label:"Tube sain · hypercalorique",items:[
-  P("Nutrini Energy",1,16,"À partir de 1 an",true),P("Sondalis Junior Energy",1,16,"1–16 ans")]},
+  P("Nutrini Energy",1,16,"À partir de 1 an"),P("Sondalis Junior Energy",1,16,"1–16 ans")]},
  {key:"healthy-hyper-fiber",family:"pediatric",label:"Tube sain · hypercalorique · fibres",items:[
-  P("Nutrini Energy Fibres",1,16,"À partir de 1 an",true),P("Sondalis Junior Energy Fibres",1,16,"1–16 ans")]},
+  P("Nutrini Energy Fibres",1,16,"À partir de 1 an"),P("Sondalis Junior Energy Fibres",1,16,"1–16 ans")]},
  {key:"healthy-iso",family:"adult",label:"Tube sain · isocalorique",items:[
-  P("Fresubin Original",7,null,"> 6 ans"),P("Sondalis Standard",11,null,"> 10 ans",true)]},
+  P("Fresubin Original",7,null,"> 6 ans"),P("Sondalis Standard",11,null,"> 10 ans")]},
  {key:"healthy-iso-fiber",family:"adult",label:"Tube sain · isocalorique · fibres",items:[
-  P("Fresubin Original Fibres",7,null,"> 6 ans"),P("Sondalis Standard Fibres",11,null,"> 10 ans",true)]},
+  P("Fresubin Original Fibres",7,null,"> 6 ans"),P("Sondalis Standard Fibres",11,null,"> 10 ans")]},
  {key:"healthy-hyper",family:"adult",label:"Tube sain · hypercalorique",items:[
-  P("Fresubin Megareal",7,null,"> 6 ans"),P("Nutrison Energy",7,null,"> 6 ans"),P("Sondalis Energy",11,null,"> 10 ans",true)]},
+  P("Fresubin Megareal",7,null,"> 6 ans"),P("Nutrison Energy",7,null,"> 6 ans"),P("Sondalis Energy",11,null,"> 10 ans")]},
  {key:"healthy-hyper-fiber",family:"adult",label:"Tube sain · hypercalorique · fibres",items:[
-  P("Fresubin Megareal Fibres",7,null,"> 6 ans",true),P("Nutrison Energy Fibres",7,null,"> 6 ans"),P("Sondalis Energy Fibres",11,null,"> 10 ans",true)]},
+  P("Fresubin Megareal Fibres",7,null,"> 6 ans"),P("Nutrison Energy Fibres",7,null,"> 6 ans"),P("Sondalis Energy Fibres",11,null,"> 10 ans")]},
  {key:"glycemia",family:"special",label:"Troubles glycémiques",items:[
-  P("Sondalis G",11,null,"> 10 ans",false,false,"1 kcal/mL selon la fiche")]},
+  P("Sondalis G",11,null,"> 10 ans",false,"1 kcal/mL selon la fiche")]},
  {key:"diarrhea",family:"special",label:"Diarrhée",items:[
-  P("Sondalis T Energy",11,null,"> 10 ans",false,false,"1,5 kcal/mL selon la fiche")]},
+  P("Sondalis T Energy",11,null,"> 10 ans",false,"1,5 kcal/mL selon la fiche")]},
  {key:"altered-iso",family:"pediatric",label:"Tube altéré · isocalorique",items:[
-  P("Nutrini Peptisorb",1,16,"À partir de 1 an (gamme pédiatrique)",true),P("Peptamen Junior",1,16,"À partir de 1 an",false,false,"Fabricant : 1 kcal/mL.")]},
+  P("Nutrini Peptisorb",1,16,"À partir de 1 an (gamme pédiatrique)"),P("Peptamen Junior",1,16,"À partir de 1 an",false,"Fabricant : 1 kcal/mL.")]},
  {key:"altered-hyper",family:"pediatric",label:"Tube altéré · hypercalorique",items:[
-  P("Nutrini Peptisorb Energy",1,16,"À partir de 1 an (gamme pédiatrique)",true),P("Peptamen Junior Energy",1,16,"À partir de 1 an",true)]},
+  P("Nutrini Peptisorb Energy",1,16,"À partir de 1 an (gamme pédiatrique)"),P("Peptamen Junior Energy",1,16,"À partir de 1 an")]},
  {key:"altered-iso",family:"adult",label:"Tube altéré · isocalorique",items:[
-  P("Nutrison Peptisorb Advanced",7,null,"> 6 ans",true),P("Peptamen",17,null,"> 16 ans ? (fiche)",false,true,"Fabricant : 1 kcal/mL. Âge à confirmer auprès de l’UTNC et du fabricant.")]},
+  P("Nutrison Peptisorb Advanced",7,null,"> 6 ans"),P("Peptamen",17,null,"> 16 ans ? (fiche)",true,"Fabricant : 1 kcal/mL. Âge à confirmer auprès de l’UTNC et du fabricant.")]},
  {key:"altered-hyper",family:"adult",label:"Tube altéré · hypercalorique",items:[
-  P("Nutrison Peptisorb Plus HEHP",7,null,"> 6 ans"),P("Peptamen HN",17,null,"> 16 ans ? (fiche)",false,true,"Fabricant : 1,33 kcal/mL. Âge à confirmer.")]}
+  P("Nutrison Peptisorb Plus HEHP",7,null,"> 6 ans"),P("Peptamen HN",17,null,"> 16 ans ? (fiche)",true,"Fabricant : 1,33 kcal/mL. Âge à confirmer.")]}
 ];
 const eligible=(p,years)=>years>=p.min&&(p.max===null||years<=p.max);
 function evaluate(s){
@@ -195,10 +246,10 @@ function evaluate(s){
  if(weight!==null&&(!Number.isFinite(weight)||weight<0.1||weight>500))
    return result("weight","Le poids doit être compris entre 0,1 et 500 kg.");
  if(!gut)return result("gut","Préciser l’état du tube digestif.");
- if(gut==="unknown")return result("review","État digestif incertain. Faire préciser la situation par l’équipe de nutrition.");
+ if(!["healthy","altered"].includes(gut))return result("review","État digestif non reconnu.");
  if(gut==="healthy"){
   if(!context)return result("context","Préciser la présence éventuelle d’une situation particulière.");
-  if(context==="other")return result("review","La fiche ne définit pas de branche unique pour cette situation. Avis UTNC nécessaire.");
+  if(!["usual","glycemia","diarrhea"].includes(context))return result("review","Situation non reconnue.");
   if(context==="glycemia"||context==="diarrhea"){
    const row=catalog.find(r=>r.key===context);
    const items=row.items.filter(p=>eligible(p,years));
@@ -208,7 +259,7 @@ function evaluate(s){
  }
  if(years===0&&gut==="altered")return result("review","La fiche ne propose pas de branche pour un nourrisson avec tube digestif altéré.");
  if(!density)return result("density","Choisir la catégorie énergétique recherchée.");
- if(density==="unknown")return result("review","La densité énergétique doit être déterminée avec l’équipe de nutrition.");
+ if(!["iso","hyper"].includes(density))return result("review","Densité non reconnue.");
  if(years===0){
   if(density!=="iso")return result("review","La fiche ne propose pas de branche hypercalorique chez le nourrisson.");
   const row=catalog.find(r=>r.key==="healthy-iso"&&r.family==="infant");
@@ -216,7 +267,7 @@ function evaluate(s){
  }
  if(gut==="healthy"){
   if(!fiber)return result("fiber","Préciser la catégorie de fibres.");
-  if(fiber==="unknown")return result("review","La catégorie de fibres doit être précisée.");
+  if(!["yes","no"].includes(fiber))return result("review","Catégorie de fibres non reconnue.");
  }
  let selected=null;
  if(years>=1&&years<=6&&weight!==null&&weight>=8&&weight<=20)selected="pediatric";
@@ -256,17 +307,14 @@ function route(s){
  const weightOK=s.weight===null||(Number.isFinite(s.weight)&&s.weight>=.1&&s.weight<=500);
  if(!ageOK||!weightOK||$("weight").validity.badInput)return path;
  path.push("gut");if(!s.gut)return path;
- if(s.gut==="unknown"){path.push("result");return path}
  if(s.gut==="healthy"){
   path.push("context");if(!s.context)return path;
   if(s.context!=="usual"){path.push("result");return path}
  }
  if(s.gut==="altered"&&s.years===0){path.push("result");return path}
  path.push("density");if(!s.density)return path;
- if(s.density==="unknown"){path.push("result");return path}
  if(s.gut==="healthy"&&s.years>=1){
   path.push("fiber");if(!s.fiber)return path;
-  if(s.fiber==="unknown"){path.push("result");return path}
  }
  const base=evaluate({...s,family:""});
  if(base.stage==="family"){
@@ -277,19 +325,19 @@ function route(s){
  path.push("result");return path;
 }
 function product(p,i){
- const disabled=p.unavailable||p.review;
- const tags=(p.unavailable?'<span class="tag warn">Indisponible sur la fiche</span>':'')+
- (p.review?'<span class="tag warn">À confirmer</span>':'');
+ const disabled=p.review;
+ const tags=(p.review?'<span class="tag warn">À confirmer</span>':'');
  return '<div class="product'+(disabled?' disabled':'')+'">'+
  '<input type="radio" name="product" id="prod-'+i+'" value="'+i+'" '+(disabled?'disabled ':'')+(chosen===String(i)?'checked':'')+'>'+
  '<label for="prod-'+i+'"><strong>'+esc(p.name)+'</strong><span class="muted">'+esc(p.age)+'</span>'+
  (p.note?'<br><span class="muted">'+esc(p.note)+'</span>':'')+'<br>'+tags+'</label></div>';
 }
 function selectionSummary(r){
- $("print").disabled=chosen===""||!r.items||!r.items[Number(chosen)]||r.items[Number(chosen)].unavailable||r.items[Number(chosen)].review;
+ $("print").disabled=chosen===""||!r.items||!r.items[Number(chosen)]||r.items[Number(chosen)].review;
  const p=chosen!==""&&r.items? r.items[Number(chosen)]:null;
- $("selection").innerHTML=p&&!p.unavailable&&!p.review?
- '<div class="status good"><p><strong>Référence retenue pour le récapitulatif</strong><br>'+esc(p.name)+'</p></div>':
+ if(p&&!p.review)document.dispatchEvent(new CustomEvent("nutrition:selection",{detail:p.name}));
+ $("selection").innerHTML=p&&!p.review?
+ '<div class="status good"><p><strong>Référence retenue pour le récapitulatif</strong><br>'+esc(p.name)+'<br><a href="#intake-panel">Calculer les apports</a></p></div>':
  '<div class="status"><p>Choisir une référence parmi les alternatives sélectionnables pour la retenir.</p></div>';
 }
 function renderResult(s){
@@ -299,7 +347,7 @@ function renderResult(s){
   $("result").innerHTML='<div class="status warn"><p><strong>Aucune proposition automatique</strong><br>'+esc(r.message)+'</p></div>';
   return;
  }
- const available=r.items.map((p,i)=>({p,i})).filter(x=>!x.p.unavailable&&!x.p.review);
+ const available=r.items.map((p,i)=>({p,i})).filter(x=>!x.p.review);
  if(chosen==="")chosen=available.length===1?String(available[0].i):"";
  const age=s.years+" an"+(s.years===1?"":"s")+(s.months?" et "+s.months+" mois":"");
  const entries=[["Âge",age],["Poids",s.weight===null?"Non renseigné":s.weight.toLocaleString("fr-FR")+" kg"],["Branche",r.branch],["Gamme",familyNames[r.family]]];
@@ -327,6 +375,7 @@ function render(focus=false){
 form.addEventListener("input",e=>{
  if(!fields.includes(e.target.id))return;
  chosen="";
+ document.dispatchEvent(new CustomEvent("nutrition:selection",{detail:null}));
  const clear={years:["gut","context","density","fiber","family"],months:[],weight:["family"],gut:["context","density","fiber","family"],context:["density","fiber","family"],density:["fiber","family"],fiber:["family"],family:[]}[e.target.id]||[];
  clear.forEach(k=>$(k).value="");
  render();
@@ -336,20 +385,406 @@ form.addEventListener("submit",e=>{
  e.preventDefault();const path=route(state()),i=path.indexOf(current);
  if(i>=0&&i<path.length-1){current=path[i+1];render(true)}
 });
-function back(){const path=route(state()),i=path.indexOf(current);if(i>0){current=path[i-1];chosen="";render(true)}}
-function restart(){form.reset();current="age";chosen="";render(true)}
+function back(){document.dispatchEvent(new CustomEvent("nutrition:selection",{detail:null}));const path=route(state()),i=path.indexOf(current);if(i>0){current=path[i-1];chosen="";render(true)}}
+function restart(){document.dispatchEvent(new CustomEvent("nutrition:selection",{detail:null}));form.reset();current="age";chosen="";render(true)}
 $("back").addEventListener("click",back);
 $("back-result").addEventListener("click",back);
 $("restart").addEventListener("click",restart);
-form.addEventListener("reset",()=>{current="age";chosen="";setTimeout(()=>render(true),0)});
+form.addEventListener("reset",()=>{document.dispatchEvent(new CustomEvent("nutrition:selection",{detail:null}));current="age";chosen="";setTimeout(()=>render(true),0)});
 $("result").addEventListener("change",e=>{
  if(e.target.name==="product"){chosen=e.target.value;selectionSummary(evaluate(state()))}
 });
 $("print").addEventListener("click",()=>window.print());
 const familyLabel={infant:"Nourrisson",pediatric:"Pédiatrique",adult:"Adulte",special:"Particulière"};
-$("catalog-body").innerHTML=catalog.flatMap(row=>row.items.map(p=>'<tr><td>'+esc(row.label)+'</td><td>'+esc(familyLabel[row.family])+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.age)+'</td><td>'+esc([p.unavailable?"Indisponible sur la fiche":"",p.review?"Âge à confirmer":"",p.note].filter(Boolean).join(" · ")||"—")+'</td></tr>')).join("");
+$("catalog-body").innerHTML=catalog.flatMap(row=>row.items.map(p=>'<tr><td>'+esc(row.label)+'</td><td>'+esc(familyLabel[row.family])+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.age)+'</td><td>'+esc([p.review?"Âge à confirmer":"",p.note].filter(Boolean).join(" · ")||"—")+'</td></tr>')).join("");
 render();
 })();
+</script>
+<script id="calculations-core">
+(function(global){
+"use strict";
+const positive=n=>Number.isFinite(n)&&n>0;
+const nonnegative=n=>Number.isFinite(n)&&n>=0;
+function schofield({sex,years,months,weight,mode,height,ulna}){
+ const fail=error=>({error});
+ if(!["male","female"].includes(sex))return fail("Choisir le sexe utilisé par l’équation.");
+ if(!Number.isInteger(years)||years<0||years>17||!Number.isInteger(months)||months<0||months>11)
+  return fail("Renseigner un âge de 0 à 17 ans révolus et de 0 à 11 mois.");
+ if(!positive(weight))return fail("Renseigner un poids positif.");
+ if(!["weight","height","ulna"].includes(mode))return fail("Choisir une méthode.");
+ const age=years+months/12, male=sex==="male";
+ let h=null,estimated=false;
+ if(mode==="height"){
+  if(!positive(height)||height>250)return fail("Renseigner une taille valide en centimètres.");
+  h=height;
+ }
+ if(mode==="ulna"){
+  if(years*12+months<64)return fail("L’estimation de Gauld n’est pas utilisée avant 5 ans et 4 mois. Choisir une taille mesurée ou le poids seul.");
+  if(!positive(ulna)||ulna>55)return fail("Renseigner une longueur ulnaire valide en centimètres.");
+  h=male?4.605*ulna+1.308*age+28.003:4.459*ulna+1.315*age+31.485;
+  if(h>250)return fail("Vérifier la longueur ulnaire et les unités.");
+  estimated=true;
+ }
+ let bmr;
+ if(h===null){
+  if(age<3)bmr=male?59.5*weight-30.3:58.3*weight-31.1;
+  else if(age<10)bmr=male?22.7*weight+504:20.3*weight+486;
+  else bmr=male?17.7*weight+658:13.4*weight+692;
+ }else{
+  if(age<3)bmr=male?.167*weight+15.174*h-617.6:16.252*weight+10.232*h-413.5;
+  else if(age<10)bmr=male?19.59*weight+1.303*h+414.9:16.969*weight+1.618*h+371.2;
+  else bmr=male?16.25*weight+1.372*h+515.5:8.365*weight+4.65*h+200.2;
+ }
+ if(!positive(bmr))return fail("Ces données ne permettent pas une estimation cohérente. Vérifier les unités et les mesures.");
+ return {bmr,height:h,estimated,mode,kcalPerKg:bmr/weight};
+}
+function intake(volume,composition){
+ if(!nonnegative(volume))return {error:"Renseigner le volume quotidien en mL."};
+ if(!Array.isArray(composition)||composition.length!==4||!positive(composition[0])||!composition.slice(1).every(nonnegative))
+  return {error:"Renseigner les quatre valeurs de composition pour 100 mL."};
+ const values=composition.map(v=>v*volume/100);
+ if(!values.every(Number.isFinite))return {error:"Valeurs trop élevées."};
+ return {values};
+}
+global.NutritionCalc={schofield,intake,compositions:{
+  "Sondalis Energy": {
+    "v": [
+      157,
+      19.3,
+      6.1,
+      6.2
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-energy"
+  },
+  "Sondalis Standard Fibres": {
+    "v": [
+      103,
+      13.5,
+      3.9,
+      3.4
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-standard-fibre"
+  },
+  "Sondalis Standard": {
+    "v": [
+      100,
+      13.5,
+      3.9,
+      3.4
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-standard"
+  },
+  "Sondalis T Energy": {
+    "v": [
+      155,
+      18.3,
+      6,
+      5.9
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-t-energy"
+  },
+  "Sondalis G": {
+    "v": [
+      106,
+      11.5,
+      4.8,
+      4.1
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-g"
+  },
+  "Sondalis Energy Fibres": {
+    "v": [
+      160,
+      19.3,
+      6.1,
+      6.2
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis/sondalis-energy-fibre"
+  },
+  "Sondalis Junior Standard": {
+    "v": [
+      100,
+      13,
+      2,
+      4.4
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis-junior/sondalis-junior-standard"
+  },
+  "Sondalis Junior Energy": {
+    "v": [
+      150,
+      18.8,
+      3.8,
+      6.7
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis-junior/sondalis-junior-energy"
+  },
+  "Sondalis Junior Standard Fibres": {
+    "v": [
+      100,
+      12.5,
+      2,
+      4.4
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis-junior/sondalis-junior-standard-fibre"
+  },
+  "Sondalis Junior Energy Fibres": {
+    "v": [
+      150,
+      18.3,
+      3.8,
+      6.7
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/sondalis-junior/sondalis-junior-energy-fibre"
+  },
+  "Peptamen": {
+    "v": [
+      100,
+      12.7,
+      4,
+      3.7
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen"
+  },
+  "Peptamen HN": {
+    "v": [
+      133,
+      15.6,
+      6.6,
+      4.9
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn"
+  },
+  "Peptamen Junior": {
+    "v": [
+      100,
+      13,
+      3,
+      4
+    ],
+    "url": "https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior"
+  },
+  "Infatrini": {
+    "v": [
+      100,
+      10.2,
+      2.6,
+      5.4
+    ],
+    "url": "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/produits-nutrition-clinique-pediatrique-hopital.pdf.coredownload.inline.pdf"
+  },
+  "Infasource": {
+    "v": [
+      100,
+      10,
+      2.6,
+      5.5
+    ],
+    "url": "https://www.nestlehealthscience.fr/sites/default/files/2025-06/Fiche_Technique_Infasource.pdf"
+  },
+  "Nutrini": {
+    "v": [
+      100,
+      12.6,
+      2.6,
+      4.4
+    ],
+    "url": "https://www.danonesantenutrition.com/produits/catalogue/nutricia-nutrini-1-0kcalml"
+  },
+  "Nutrini Multifibres": {
+    "v": [
+      101,
+      12.6,
+      2.6,
+      4.4
+    ],
+    "url": "https://www.danonesantenutrition.com/produits/catalogue/nutricia-nutrini-multi-fibre-1-0kcalml"
+  },
+  "Nutrini Energy": {
+    "v": [
+      150,
+      18.6,
+      4,
+      6.8
+    ],
+    "url": "https://www.nutricia.fr/wp-content/uploads/2020/09/tab_nutrini_energy.pdf"
+  },
+  "Nutrini Energy Fibres": {
+    "v": [
+      150,
+      18.2,
+      4,
+      6.6
+    ],
+    "url": "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/produits-nutrition-clinique-pediatrique-hopital.pdf.coredownload.inline.pdf"
+  },
+  "Nutrini Peptisorb": {
+    "v": [
+      100,
+      13.6,
+      2.8,
+      4
+    ],
+    "url": "https://www.nutricia.fr/wp-content/uploads/2020/09/tab_nutrini_peptisorb.pdf"
+  },
+  "Nutrini Peptisorb Energy": {
+    "v": [
+      152,
+      18.8,
+      4.2,
+      6.8
+    ],
+    "url": "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/produits-nutrition-clinique-pediatrique-hopital.pdf.coredownload.inline.pdf"
+  },
+  "Fresubin Original": {
+    "v": [
+      100,
+      14,
+      3.8,
+      3.3
+    ],
+    "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/fr/products/product-documents/nutrition-ent%C3%A9rale/Fresubin%20Original_Fiche%20Technique.pdf.coredownload.inline.pdf"
+  },
+  "Fresubin Original Fibres": {
+    "v": [
+      100,
+      13,
+      3.8,
+      3.3
+    ],
+    "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/fr/products/product-documents/nutrition-ent%C3%A9rale/Fresubin%20Original%20Fibre_Fiche%20Technique.pdf.coredownload.inline.pdf"
+  },
+  "Fresubin Megareal": {
+    "v": [
+      140,
+      15,
+      6.9,
+      5.3
+    ],
+    "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/fr/products/product-documents/nutrition-ent%C3%A9rale/Fresubin%20Megareal_Fiche%20Technique.pdf.coredownload.inline.pdf"
+  },
+  "Fresubin Megareal Fibres": {
+    "v": [
+      140,
+      15,
+      6.9,
+      5.3
+    ],
+    "url": "https://www.fresenius-kabi.com/content/dam/fresenius-kabi/fr/products/product-documents/nutrition-ent%C3%A9rale/Fresubin%20Megareal%20Fibre_Fiche%20Technique.pdf.coredownload.inline.pdf"
+  },
+  "Nutrison Energy": {
+    "v": [
+      150,
+      18,
+      6,
+      5.8
+    ],
+    "url": "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/brochure-nutrison-mars2023.pdf.coredownload.pdf"
+  },
+  "Nutrison Energy Fibres": {
+    "v": [
+      153,
+      18.4,
+      6,
+      5.8
+    ],
+    "url": "https://www.danonesantenutrition.com/content/dam/sn/local/fra/consumer/local-approved/portail-hcp/outils-services/nutricia/professionnels-de-sante/brochure-nutrison-mars2023.pdf.coredownload.pdf"
+  },
+  "Nutrison Peptisorb Advanced": {
+    "v": [
+      100,
+      17.7,
+      4,
+      1.7
+    ],
+    "url": "https://www.nutricia.fr/wp-content/uploads/2020/09/nutricia-nutrison-advanced-peptisorb.pdf"
+  },
+  "Nutrison Peptisorb Plus HEHP": {
+    "v": [
+      150,
+      18.7,
+      7.5,
+      5
+    ],
+    "url": "https://www.nutricia.fr/wp-content/uploads/2021/11/nutricia-nutrison-peptisorb-plus-hehp.pdf"
+  }
+}};
+})(globalThis);
+
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const {schofield,intake,compositions}=NutritionCalc;
+const fmt=(n,d=1)=>n.toLocaleString("fr-FR",{maximumFractionDigits:d});
+const num=id=>{const el=$(id);return el.value.trim()===""?null:el.valueAsNumber};
+const calcFields=["calc-sex","calc-weight","calc-years","calc-months","height-mode","calc-height","calc-ulna"];
+let anthroTouched=false;
+function updateSchofield(){
+ const mode=$("height-mode").value;
+ $("height-entry").hidden=mode!=="height";
+ $("ulna-entry").hidden=mode!=="ulna";
+ const out=$("schofield-output");
+ if(!anthroTouched){out.innerHTML="";return}
+ const r=schofield({sex:$("calc-sex").value,years:num("calc-years"),months:num("calc-months"),
+  weight:num("calc-weight"),mode,height:num("calc-height"),ulna:num("calc-ulna")});
+ if(r.error){out.innerHTML='<p class="help">'+r.error+'</p>';$("schofield-panel").classList.remove("print-ready");return}
+ let method=r.mode==="weight"?"Poids seul":r.estimated?"Taille estimée par Gauld":"Taille mesurée";
+ out.innerHTML='<div class="status good"><p><strong>Schofield · '+fmt(r.bmr,0)+' kcal/j</strong><br>'+fmt(r.kcalPerKg)+' kcal/kg/j · '+method+
+  (r.height===null?"":" · "+fmt(r.height)+" cm")+'</p></div>';
+ $("schofield-panel").classList.add("print-ready");
+}
+for(const id of calcFields)$(id).addEventListener("input",()=>{anthroTouched=true;updateSchofield()});
+$("copy-anthro").addEventListener("click",()=>{
+ const y=num("years"),m=num("months"),w=num("weight");
+ $("calc-years").value=y!==null&&Number.isInteger(y)&&y>=0&&y<=17?String(y):"";
+ $("calc-months").value=m!==null&&Number.isInteger(m)&&m>=0&&m<=11?String(m):"0";
+ $("calc-weight").value=w!==null&&Number.isFinite(w)&&w>0?String(w):"";
+ anthroTouched=true;updateSchofield();
+});
+const product=$("intake-product"), ids=["intake-kcal","intake-carb","intake-protein","intake-fat"];
+const names=[...new Set(NutritionNE.catalog.flatMap(r=>r.items.map(p=>p.name)))].sort((a,b)=>a.localeCompare(b,"fr"));
+for(const name of names){const opt=document.createElement("option");opt.value=name;opt.textContent=name;product.appendChild(opt)}
+let linked=false,edited=false,currentProduct="";
+function source(){
+ const el=$("composition-source"), record=Object.hasOwn(compositions,product.value)?compositions[product.value]:null;
+ el.replaceChildren();
+ if(!product.value)return;
+ if(record){
+  const a=document.createElement("a");a.href=record.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Fiche fabricant";
+  el.append(document.createTextNode(edited?"Valeurs modifiées · ":"Composition fabricant préremplie · "),a);
+ }else el.textContent="Saisir la composition de la référence utilisée ci-dessous.";
+}
+function setProduct(name,fromWizard){
+ if(name===currentProduct){linked=fromWizard;return}
+ currentProduct=name||"";product.value=currentProduct;linked=fromWizard;edited=false;
+ const record=Object.hasOwn(compositions,product.value)?compositions[product.value]:null;
+ ids.forEach((id,i)=>{$(id).value=record?String(record.v[i]):""});
+ $("intake-volume").value="";
+ $("composition-details").open=Boolean(product.value&&!record);
+ source();updateIntake();
+}
+function updateIntake(){
+ const out=$("intake-output"),panel=$("intake-panel");
+ panel.classList.remove("print-ready");
+ if(!product.value){out.innerHTML="";return}
+ const volume=num("intake-volume"),values=ids.map(num),r=intake(volume,values);
+ if(r.error){out.innerHTML='<p class="help">'+r.error+'</p>';return}
+ const labels=["Énergie","Glucides","Protides","Lipides"],units=["kcal/j","g/j","g/j","g/j"];
+ const metrics=r.values.map((v,i)=>'<div class="metric">'+labels[i]+'<strong>'+fmt(v,i===0?0:1)+' '+units[i]+'</strong></div>').join("");
+ out.innerHTML='<p class="help"><strong>'+product.value+'</strong> · '+fmt(volume)+' mL/24 h</p><div class="metrics">'+metrics+'</div>';
+ panel.classList.add("print-ready");
+}
+product.addEventListener("change",()=>setProduct(product.value,false));
+$("intake-volume").addEventListener("input",updateIntake);
+for(const id of ids)$(id).addEventListener("input",()=>{edited=true;source();updateIntake()});
+document.addEventListener("nutrition:selection",e=>{
+ if(e.detail&&names.includes(e.detail))setProduct(e.detail,true);
+ else if(!e.detail&&linked)setProduct("",false);
+});
+})();
+
 </script>
 </body>
 </html>

@@ -1,46 +1,47 @@
 # Aide au choix du soluté de nutrition entérale
 
-Version 1.2 · Mise à jour de l’outil le 16 décembre 2026.
+Réanimation et Soins Intensifs Polyvalents Pédiatriques · CHU Réunion Sud
 
-Page HTML autonome en français, construite d’après la fiche de recommandations de l’équipe UTNC du CHU de La Réunion – site Sud, « Équivalences des produits de nutrition entérale CHU Sud ». Elle propose un parcours question par question et un récapitulatif imprimable.
+Version 2.0 · Mise à jour le 16 décembre 2026.
+
+Page HTML autonome fondée sur la fiche UTNC du CHU de La Réunion, site Sud, « Équivalences des produits de nutrition entérale CHU Sud ». Le parcours propose les références de la branche choisie et un récapitulatif imprimable.
 
 ## Utilisation
 
-Ouvrir `index.html` dans un navigateur récent avec JavaScript activé. Renseigner l’âge et, si disponible, le poids. Avancer dans les questions selon la fonction digestive et les catégories de la fiche. Utiliser « Précédent » pour modifier une réponse.
+1. Ouvrir `index.html` dans un navigateur récent avec JavaScript activé.
+2. Renseigner l’âge et, si disponible, le poids. Suivre les questions et retenir une référence.
+3. Utiliser le lien « Calculer les apports » ou accéder directement au calculateur. Saisir le volume total prescrit en mL sur 24 h.
+4. Vérifier les valeurs préremplies pour 100 mL avec la fiche du produit utilisé. Les corriger si nécessaire. Pour une référence sans composition préremplie, saisir les quatre valeurs de la fiche.
 
-La référence unique sélectionnable est retenue pour le récapitulatif. Si plusieurs références sont sélectionnables, choisir celle à retenir. Les références signalées indisponibles sur la fiche ou dont l’âge est incertain restent visibles et ne sont pas sélectionnables.
+Les apports affichés sont les valeurs déclarées multipliées par le volume en mL et divisées par 100. Les autres sources d’énergie et l’eau de rinçage sont exclues. Le calcul de Schofield est indépendant. Il utilise l’âge, le sexe et le poids, avec une taille mesurée ou estimée par l’équation de Gauld si disponible. L’estimation ulnaire est limitée ici à 5 ans et 4 mois jusqu’à 17 ans et 11 mois.
 
-Aucun nom de patient n’est demandé. La page ne stocke ni ne transmet les réponses. L’impression est effectuée par le navigateur.
+La page ne demande aucune identité et ne transmet pas les données saisies. Les liens vers les fiches fabricant ouvrent des sites externes.
+
+## Interprétation
+
+- Les seuils du parcours sont appliqués aux années révolues. La fiche indique 8–20 kg pour 1–6 ans et plus de 21 kg pour les plus de 6 ans. En cas de discordance, la gamme est à préciser.
+- Les branches « troubles glycémiques » et « diarrhée » sont proposées depuis la partie « tube sain » de la fiche. Certaines situations ne sont pas couvertes.
+- Les deux références Peptamen adultes portent un point d’interrogation sur l’âge dans la fiche. Elles restent visibles avec réserve et ne sont pas retenues dans le parcours.
+- Les catégories énergétiques reprennent la fiche. Par exemple, Peptamen HN est indiqué à 1,33 kcal/mL par son fabricant.
+- Le métabolisme basal prédit ne constitue pas une prescription énergétique. En réanimation, tenir compte du contexte clinique et de la calorimétrie indirecte lorsqu’elle est disponible et adaptée.
+
+Vérifier avec l’UTNC les branches, les indications, l’âge autorisé et la formulation avant l’usage clinique. Les valeurs fabricant sont des moyennes et peuvent évoluer.
 
 ## Publication sur GitHub Pages
 
-1. Placer `index.html` à la racine de la branche choisie.
-2. Dans **Settings → Pages**, choisir **Deploy from a branch**.
-3. Sélectionner la branche et **/(root)**, puis enregistrer.
-4. Consulter l’adresse publiée dans **Settings → Pages** après le déploiement.
+Placer `index.html` à la racine de la branche publiée. Dans **Settings → Pages**, sélectionner **Deploy from a branch**, la branche et **/(root)**, puis enregistrer.
 
-## Interprétation et validation
+## Maintenance et tests
 
-- Les seuils sont appliqués aux années révolues. La fiche indique 8–20 kg pour 1–6 ans et plus de 21 kg pour les plus de 6 ans. Une discordance ou un poids manquant entraîne une demande de choix de gamme. La correspondance entre ces seuils et les gammes est une interprétation à valider par l’UTNC.
-- Les branches particulières « troubles glycémiques » et « diarrhée » sont proposées à partir de la partie « tube sain » de la fiche. Une situation associée ou incertaine nécessite un avis clinique.
-- Les catégories énergétiques et de fibres reprennent les libellés de la fiche. Vérifier la composition exacte et les indications de chaque produit. Peptamen HN est indiqué à 1,33 kcal/mL par son fabricant, alors que la fiche le classe dans la colonne 1,5 kcal/mL.
-- Les mentions « indisponible » reflètent la photographie fournie. Les deux références Peptamen adultes comportent un point d’interrogation sur l’âge dans cette fiche.
-- La fiche ne donne pas les critères cliniques permettant de choisir la densité et les fibres. Elle ne couvre pas toutes les situations, notamment le tube altéré avant un an.
-
-Avant un usage clinique, faire valider par l’UTNC les branches, les noms et références, les limites d’âge et de poids, la disponibilité et les indications actuelles. Vérifier l’indication de nutrition entérale, les contre-indications, les allergies et la fiche fabricant. Ce support ne calcule ni les volumes ni les débits.
-
-## Maintenance
-
-Les références et règles se trouvent dans le bloc `nutrition-core` de `index.html`. Modifier les données et les tests ensemble.
-
-Pour exécuter les tests avec Node.js
+Le bloc `nutrition-core` contient le catalogue et le parcours. Le bloc `calculations-core` contient les équations et les compositions par 100 mL avec les liens fabricant. Les références sans composition documentée nécessitent une saisie manuelle.
 
 ```sh
-node --test test-algorithme.cjs
+node --test test-algorithme.cjs test-calculs.cjs
 ```
 
-## Sources complémentaires
+## Références
 
-- [Peptamen, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen)
-- [Peptamen HN, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn)
-- [Peptamen Junior, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior)
+- Fiche UTNC CHU de La Réunion, site Sud, « Équivalences des produits de nutrition entérale CHU Sud ».
+- [Gauld et coll., Height prediction from ulna length](https://doi.org/10.1017/S0012162204000787).
+- [NASPGHAN, équations de Schofield, tableau 2](https://members.naspghan.org/App_Themes/Members/docs/Section8_Nutrition.pdf).
+- [ESPGHAN et coll., recommandations sur l’énergie pédiatrique](https://www.clinicalnutritionjournal.com/article/S0261-5614%2818%2931163-4/fulltext).

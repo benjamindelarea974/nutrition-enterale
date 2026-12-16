@@ -39,10 +39,10 @@ test("situations particulières",()=>{
  assert.equal(run({context:"other"}).stage,"review");
  assert.equal(run({gut:"unknown"}).stage,"review");
 });
-test("tube altéré, indisponibilités et âge incertain",()=>{
+test("tube altéré et âge incertain",()=>{
  const r=run({gut:"altered",density:"hyper"});
  assert.equal(r.items.length,2);
- assert.ok(Array.from(r.items).every(p=>p.unavailable));
+ assert.ok(Array.from(r.items).every(p=>!p.review));
  const adult=run({gut:"altered",density:"hyper",years:17,weight:60});
  assert.equal(adult.items[1].review,true);
  assert.equal(adult.items[1].name,"Peptamen HN");
