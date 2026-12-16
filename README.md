@@ -1,6 +1,6 @@
 # Aide au choix du soluté de nutrition entérale
 
-Version 1.1 · Mise à jour de l’outil le 16 décembre 2026.
+Version 1.2 · Mise à jour de l’outil le 16 décembre 2026.
 
 Page HTML autonome en français, construite d’après la fiche de recommandations de l’équipe UTNC du CHU de La Réunion – site Sud, « Équivalences des produits de nutrition entérale CHU Sud ». Elle propose un parcours question par question et un récapitulatif imprimable.
 
