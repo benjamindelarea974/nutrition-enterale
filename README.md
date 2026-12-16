@@ -1,6 +1,8 @@
 # Aide au choix du soluté de nutrition entérale
 
-Page HTML autonome en français, construite à partir de la fiche UTNC « Équivalences des produits de nutrition entérale CHU Sud » fournie. Elle propose un parcours question par question et un récapitulatif imprimable.
+Version 1.1 · Mise à jour de l’outil le 16 décembre 2026.
+
+Page HTML autonome en français, construite d’après la fiche de recommandations de l’équipe UTNC du CHU de La Réunion – site Sud, « Équivalences des produits de nutrition entérale CHU Sud ». Elle propose un parcours question par question et un récapitulatif imprimable.
 
 ## Utilisation
 
@@ -39,5 +41,6 @@ node --test test-algorithme.cjs
 
 ## Sources complémentaires
 
+- [Peptamen, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen)
 - [Peptamen HN, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn)
 - [Peptamen Junior, fiche fabricant](https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior)

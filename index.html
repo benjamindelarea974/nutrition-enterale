@@ -73,7 +73,8 @@ footer{margin:1rem 0;color:var(--muted);font-size:.86rem}
 <header><div class="wrap">
 <p class="eyebrow">Nutrition entérale · CHU Sud</p>
 <h1>Aide au choix du soluté</h1>
-<p>Parcours guidé à partir de la fiche d’équivalences UTNC fournie.</p>
+<p>D’après les recommandations de l’équipe UTNC du CHU de La Réunion – site Sud.</p>
+<p class="help" style="color:#e1edf3;margin:.5rem 0 0">Mise à jour de l’outil le <time datetime="2026-12-16">16 décembre 2026</time> · Version 1.1</p>
 </div></header>
 <main class="wrap">
 <div class="notice"><strong>Support de décision clinique.</strong> Vérifier l’indication de nutrition entérale, les contre-indications, les allergies, la composition et l’âge autorisé sur la fiche produit actuelle. En cas de doute, solliciter l’équipe de nutrition. Une suspicion d’occlusion ou d’ischémie digestive nécessite une évaluation médicale avant toute alimentation.</div>
@@ -131,15 +132,15 @@ footer{margin:1rem 0;color:var(--muted);font-size:.86rem}
 <div class="table-wrap"><table><thead><tr><th>Branche</th><th>Gamme</th><th>Produit</th><th>Âge indiqué</th><th>Note</th></tr></thead><tbody id="catalog-body"></tbody></table></div>
 </details>
 <details><summary>Sources et points à valider</summary>
-<p>Source de l’arbre <strong>« Équivalences des produits de nutrition entérale CHU Sud »</strong>, fiche UTNC photographiée fournie. Les flèches de la fiche indiquent des alternatives de catégorie, dont la composition peut différer.</p>
+<p>Source de l’arbre <strong>« Équivalences des produits de nutrition entérale CHU Sud »</strong>, fiche de l’équipe UTNC du CHU de La Réunion – site Sud, fournie en photographie. Les flèches de la fiche indiquent des alternatives de catégorie, dont la composition peut différer.</p>
 <ul>
 <li>Les seuils sont appliqués ici aux années révolues. Le traitement des bornes et des poids discordants doit être validé par l’UTNC.</li>
 <li>La fiche ne précise pas les critères pour choisir la densité ou les fibres, ni les situations nécessitant une formule particulière chez le nourrisson.</li>
 <li>Les deux références Peptamen adultes comportent un « ? » sur l’âge dans la fiche. Elles restent affichées avec réserve.</li>
 <li>La fiche classe Peptamen HN dans la colonne hypercalorique à 1,5 kcal/mL. La fiche fabricant indique 1,33 kcal/mL. Vérifier la référence disponible avant prescription.</li>
 </ul>
-<p><a href="https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen HN</a> · <a href="https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen Junior</a></p>
-<p class="help">Cette page fonctionne localement, sans compte ni envoi de données. Aucun nom de patient n’est demandé. Version 1.0 · Validation institutionnelle à organiser.</p>
+<p><a href="https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen</a> · <a href="https://www.nestlehealthscience.fr/nos-marques/peptamen/peptamen-hn" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen HN</a> · <a href="https://www.nestlehealthscience.fr/nos-marques/peptamen-junior/peptamen-junior" target="_blank" rel="noopener noreferrer">Fiche fabricant Peptamen Junior</a></p>
+<p class="help">Cette page fonctionne localement, sans compte ni envoi de données. Aucun nom de patient n’est demandé. Version 1.1 · Validation institutionnelle à organiser.</p>
 </details>
 <noscript><div class="notice">Activer JavaScript dans le navigateur pour utiliser le parcours guidé.</div></noscript>
 <footer>Aide au choix du produit uniquement. Les besoins, volumes, débits, apports hydriques et la surveillance sont à déterminer séparément.</footer>
@@ -175,11 +176,11 @@ const catalog=[
  {key:"diarrhea",family:"special",label:"Diarrhée",items:[
   P("Sondalis T Energy",11,null,"> 10 ans",false,false,"1,5 kcal/mL selon la fiche")]},
  {key:"altered-iso",family:"pediatric",label:"Tube altéré · isocalorique",items:[
-  P("Nutrini Peptisorb",1,16,"À partir de 1 an (gamme pédiatrique)",true),P("Peptamen Junior",1,16,"À partir de 1 an")]},
+  P("Nutrini Peptisorb",1,16,"À partir de 1 an (gamme pédiatrique)",true),P("Peptamen Junior",1,16,"À partir de 1 an",false,false,"Fabricant : 1 kcal/mL.")]},
  {key:"altered-hyper",family:"pediatric",label:"Tube altéré · hypercalorique",items:[
   P("Nutrini Peptisorb Energy",1,16,"À partir de 1 an (gamme pédiatrique)",true),P("Peptamen Junior Energy",1,16,"À partir de 1 an",true)]},
  {key:"altered-iso",family:"adult",label:"Tube altéré · isocalorique",items:[
-  P("Nutrison Peptisorb Advanced",7,null,"> 6 ans",true),P("Peptamen",17,null,"> 16 ans ? (fiche)",false,true,"Âge à confirmer auprès de l’UTNC et du fabricant.")]},
+  P("Nutrison Peptisorb Advanced",7,null,"> 6 ans",true),P("Peptamen",17,null,"> 16 ans ? (fiche)",false,true,"Fabricant : 1 kcal/mL. Âge à confirmer auprès de l’UTNC et du fabricant.")]},
  {key:"altered-hyper",family:"adult",label:"Tube altéré · hypercalorique",items:[
   P("Nutrison Peptisorb Plus HEHP",7,null,"> 6 ans"),P("Peptamen HN",17,null,"> 16 ans ? (fiche)",false,true,"Fabricant : 1,33 kcal/mL. Âge à confirmer.")]}
 ];
